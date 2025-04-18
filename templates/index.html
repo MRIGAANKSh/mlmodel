@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Prediction</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.1/socket.io.min.js"></script>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+        video, img {
+            width: 320px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        h2 {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Live Sign Prediction</h1>
+    <img src="{{ url_for('video_feed') }}" id="video">
+    <h2 id="output">Waiting for prediction...</h2>
+
+    <script>
+        const socket = io();
+
+        socket.on('prediction', function (data) {
+            document.getElementById('output').innerText = "Predicted: " + data.text;
+        });
+    </script>
+</body>
+</html>
